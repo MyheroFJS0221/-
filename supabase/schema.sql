@@ -71,6 +71,13 @@ alter table public.dish_ingredients enable row level security;
 alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 
+-- 显式授予角色表级权限（适配新版 Supabase 更严格的默认权限）
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.categories, public.dishes, public.dish_ingredients to anon, authenticated;
+grant insert on public.orders, public.order_items to anon, authenticated;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+
 -- 公开只读策略（前台点菜访问；后台增删改由 Next.js 服务端使用 service_role 执行）
 drop policy if exists "Public read categories" on public.categories;
 create policy "Public read categories" on public.categories for select using (true);

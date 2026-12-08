@@ -64,7 +64,7 @@ export default function MenuPage() {
 
   // 下单表单
   const [guestName, setGuestName] = useState("");
-  const [dinersCount, setDinersCount] = useState(2);
+  const [dinersCount, setDinersCount] = useState<string>("2");
   const [mealDate, setMealDate] = useState("今晚 18:30");
   const [orderNote, setOrderNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -153,11 +153,16 @@ export default function MenuPage() {
     }
     if (cartItems.length === 0) return;
 
+    const parsedDiners = Number(dinersCount);
+
     setSubmitting(true);
     try {
       const created = await submitOrder(mode, {
         guest_name: guestName.trim(),
-        diners_count: dinersCount,
+        diners_count:
+          Number.isFinite(parsedDiners) && parsedDiners >= 1
+            ? Math.round(parsedDiners)
+            : 2,
         meal_date: mealDate.trim(),
         note: orderNote.trim(),
         items: cartItems.map((ci) => ({
@@ -202,7 +207,7 @@ export default function MenuPage() {
   return (
     <div className="journal-paper min-h-dvh flex flex-col">
       {/* 居中手账本容器：手机满屏，电脑端居中如精装手账 */}
-      <div className="w-full max-w-3xl mx-auto flex-1 flex flex-col pb-28">
+      <div className="w-full max-w-3xl mx-auto flex-1 flex flex-col pb-44">
         {/* 顶部手账封面页眉 */}
         <header className="px-4 pt-4 pb-3 sticky top-0 z-30 bg-[#f8f4ec]/95 backdrop-blur-sm border-b border-[#e6dac6]">
           <div className="flex items-start justify-between gap-3">
@@ -243,7 +248,7 @@ export default function MenuPage() {
           </div>
 
           {/* 体验模式温和提示条 */}
-          {!loading && mode === "demo" && (
+          {!loading && !error && mode === "demo" && (
             <div className="mt-2.5 px-3 py-1.5 rounded-lg bg-[#f3e2b3]/55 border border-[#e3cd93] flex items-center justify-between gap-2 text-[11px] text-[#6d5634]">
               <span className="flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#b5812a]" />
@@ -618,7 +623,7 @@ export default function MenuPage() {
             </div>
 
             {/* 弹窗底部操作栏 */}
-            <div className="p-4 border-t border-[#ebe0ce] bg-[#faf6ee] flex items-center justify-between gap-3 safe-bottom">
+            <div className="p-4 border-t border-[#ebe0ce] bg-[#faf6ee] flex items-center justify-between gap-3 safe-bottom-sheet">
               <div className="text-xs text-[#7e6e5d]">
                 已点{" "}
                 <strong className="text-[#c85a3f] text-sm">
@@ -758,12 +763,12 @@ export default function MenuPage() {
                     </label>
                     <input
                       type="number"
+                      inputMode="numeric"
                       min={1}
                       max={30}
                       value={dinersCount}
-                      onChange={(e) =>
-                        setDinersCount(Math.max(1, Number(e.target.value) || 1))
-                      }
+                      placeholder="2"
+                      onChange={(e) => setDinersCount(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf6ee] border border-[#e2d4be] text-sm focus:outline-none focus:border-[#c85a3f]"
                     />
                   </div>
@@ -796,7 +801,7 @@ export default function MenuPage() {
               </div>
             </div>
 
-            <div className="p-4 border-t border-[#ebe0ce] bg-[#faf5eb] safe-bottom">
+            <div className="p-4 border-t border-[#ebe0ce] bg-[#faf5eb] safe-bottom-sheet">
               <button
                 type="submit"
                 disabled={submitting || cartItems.length === 0}

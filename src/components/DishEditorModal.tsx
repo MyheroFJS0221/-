@@ -56,7 +56,9 @@ export default function DishEditorModal({
     initialDish?.description || ""
   );
   const [imageUrl, setImageUrl] = useState(initialDish?.image_url || "");
-  const [cookTime, setCookTime] = useState(initialDish?.cook_time ?? 20);
+  const [cookTime, setCookTime] = useState<string>(
+    String(initialDish?.cook_time ?? 20)
+  );
   const [isAvailable, setIsAvailable] = useState(
     initialDish?.is_available !== false
   );
@@ -189,6 +191,8 @@ export default function DishEditorModal({
         note: (i.note || "").trim(),
       }));
 
+    const parsedCookTime = Number(cookTime);
+
     setSaving(true);
     try {
       await onSave({
@@ -198,7 +202,10 @@ export default function DishEditorModal({
         description: description.trim(),
         image_url: imageUrl,
         tags,
-        cook_time: Math.max(1, Number(cookTime) || 20),
+        cook_time:
+          Number.isFinite(parsedCookTime) && parsedCookTime >= 1
+            ? Math.round(parsedCookTime)
+            : 20,
         is_available: isAvailable,
         sort_order: initialDish?.sort_order ?? 0,
         ingredients: cleanedIngredients,
@@ -371,10 +378,12 @@ export default function DishEditorModal({
               </label>
               <input
                 type="number"
+                inputMode="numeric"
                 min={1}
                 max={480}
                 value={cookTime}
-                onChange={(e) => setCookTime(Number(e.target.value) || 20)}
+                placeholder="20"
+                onChange={(e) => setCookTime(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf6ee] border border-[#e2d4be] text-sm focus:outline-none focus:border-[#c85a3f]"
               />
             </div>
@@ -581,7 +590,7 @@ export default function DishEditorModal({
         </div>
 
         {/* 底部保存栏 */}
-        <div className="p-4 border-t border-[#ebe0ce] bg-[#faf5eb] flex gap-2.5 safe-bottom shrink-0">
+        <div className="p-4 border-t border-[#ebe0ce] bg-[#faf5eb] flex gap-2.5 safe-bottom-sheet shrink-0">
           <button
             type="button"
             onClick={onClose}

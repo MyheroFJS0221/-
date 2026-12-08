@@ -379,7 +379,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="journal-paper min-h-dvh pb-16">
+    <div className="journal-paper min-h-dvh pb-28">
       <div className="max-w-3xl mx-auto">
         {/* 顶部栏 */}
         <header className="sticky top-0 z-30 bg-[#f8f4ec]/95 backdrop-blur-sm border-b border-[#e6dac6] px-4 pt-4 pb-3 space-y-3">

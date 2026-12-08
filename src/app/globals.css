@@ -110,7 +110,17 @@ body {
   scrollbar-width: none;
 }
 
-/* 底部安全区适配（iOS 刘海屏/全面屏） */
+/* 底部悬浮栏避让（兼顾 iOS 底部手势条与 Netlify 免费版右下角徽章） */
 .safe-bottom {
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px));
+}
+
+/* 抽屉弹窗底部避让：手机端贴底时避开右下角徽章，桌面居中弹窗恢复紧凑留白 */
+.safe-bottom-sheet {
+  padding-bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px));
+}
+@media (min-width: 640px) {
+  .safe-bottom-sheet {
+    padding-bottom: 16px;
+  }
 }
