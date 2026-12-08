@@ -1,0 +1,18 @@
+{
+  "name": "小家食堂 · 居家手账点菜本",
+  "short_name": "小家食堂",
+  "description": "日式手账风家庭点菜网站，朋友随时点菜，大厨手机上传菜品并自动汇总买菜重量清单。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F4EC",
+  "theme_color": "#F8F4EC",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

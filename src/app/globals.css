@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --paper-bg: #f8f4ec;
+  --paper-card: #fffdf9;
+  --paper-line: #e6dac6;
+  --paper-deep: #efe6d5;
+  --ink-main: #3d3127;
+  --ink-muted: #7e6e5d;
+  --ink-soft: #a69583;
+  --stamp-red: #c85a3f;
+  --stamp-red-soft: #f7e4de;
+  --matcha: #5e7f57;
+  --matcha-soft: #e6efe2;
+  --tape-yellow: #f3e2b3;
+  --tape-pink: #f3d5ce;
+  --tape-green: #dce7d3;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: var(--paper-bg);
+  color: var(--ink-main);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100dvh;
+}
+
+/* 日式手账点阵和纸背景 */
+.journal-paper {
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(
+    rgba(160, 140, 114, 0.28) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* 横线便签背景（用于食材清单与菜谱备忘） */
+.journal-lined {
+  background-color: #fffdf8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(224, 211, 190, 0.55) 31px,
+    rgba(224, 211, 190, 0.55) 32px
+  );
+}
+
+/* 手账衬线标题 */
+.font-journal {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC",
+    "SimSun", Georgia, serif;
+}
+
+/* 手账贴纸卡片阴影 */
+.journal-card {
+  background: var(--paper-card);
+  border: 1px solid var(--paper-line);
+  box-shadow: 2px 3px 0 rgba(145, 121, 91, 0.12);
+}
+
+/* 拍立得相框 */
+.polaroid-frame {
+  background: #ffffff;
+  border: 1px solid #e8decb;
+  padding: 4px;
+  box-shadow: 0 2px 6px rgba(96, 74, 48, 0.08);
+}
+
+/* 半透明和纸胶带 */
+.washi-tape {
+  position: relative;
+}
+.washi-tape::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 72px;
+  height: 20px;
+  background: rgba(243, 226, 179, 0.78);
+  border-left: 2px dashed rgba(196, 173, 122, 0.45);
+  border-right: 2px dashed rgba(196, 173, 122, 0.45);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 日式朱红印章 */
+.hanko-stamp {
+  border: 1.5px solid var(--stamp-red);
+  color: var(--stamp-red);
+  background: rgba(200, 90, 63, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(200, 90, 63, 0.18);
+  transform: rotate(-4deg);
+}
+
+/* 隐藏滚动条但保留滑动能力 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 底部安全区适配（iOS 刘海屏/全面屏） */
+.safe-bottom {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
